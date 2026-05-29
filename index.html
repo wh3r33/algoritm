@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algo Pins</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Навигация по курсу">
+        <a class="brand" href="#top" aria-label="Algo Pins">
+          <span class="brand-mark">AP</span>
+          <span>
+            <strong>Algo Pins</strong>
+            <small>Python course</small>
+          </span>
+        </a>
+
+        <nav class="topic-nav" id="topicNav"></nav>
+
+        <div class="sidebar-card">
+          <span class="mini-label">Фокус дня</span>
+          <strong>Разобрать 3 задачи и переписать код без подсказок.</strong>
+          <div class="mini-progress">
+            <span></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Stepik-логика, Pinterest-лента, iPhone-вайб</span>
+            <h1>Учебная программа по массивам и структурам данных</h1>
+            <p>
+              Короткие карточки, чистые примеры Python и чекпоинты по темам:
+              массивы, матрицы, списки, стек, очередь и новые алгоритмические паттерны.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#catalog">Начать учиться</a>
+              <button class="ghost-action" type="button" id="randomCardBtn">Случайная задача</button>
+            </div>
+          </div>
+
+          <div class="phone" aria-label="Превью прогресса курса">
+            <div class="phone-top"></div>
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>9:41</span>
+                <span>Python</span>
+              </div>
+              <div class="daily-card">
+                <span>Сегодня</span>
+                <strong id="phoneTopic">Массивы</strong>
+                <p id="phoneTask">Сумма элементов через while</p>
+              </div>
+              <div class="rings">
+                <div>
+                  <strong id="doneCount">0</strong>
+                  <span>готово</span>
+                </div>
+                <div>
+                  <strong id="totalCount">0</strong>
+                  <span>всего</span>
+                </div>
+              </div>
+              <div class="mini-code" id="phoneCode"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="Фильтры">
+          <div class="search-wrap">
+            <span>⌘</span>
+            <input id="searchInput" type="search" placeholder="Найти тему, задачу или слово в коде" />
+          </div>
+          <div class="segmented" id="levelFilters" aria-label="Уровень сложности"></div>
+        </section>
+
+        <section class="course-map" aria-label="Маршрут обучения">
+          <div>
+            <span class="mini-label">Маршрут</span>
+            <h2>От простого массива до очереди</h2>
+          </div>
+          <div class="map-steps">
+            <span>01 Массивы</span>
+            <span>02 Матрицы</span>
+            <span>03 Списки</span>
+            <span>04 Стек</span>
+            <span>05 Очередь</span>
+            <span>06 Строки</span>
+            <span>07 Словари</span>
+            <span>08 Сортировки</span>
+            <span>09 Два указателя</span>
+            <span>10 Рекурсия</span>
+            <span>11 Линейный поиск</span>
+          </div>
+        </section>
+
+        <section class="pin-grid" id="catalog" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <dialog class="lesson-modal" id="lessonModal">
+      <form method="dialog">
+        <button class="modal-close" aria-label="Закрыть">×</button>
+      </form>
+      <article id="modalContent"></article>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
